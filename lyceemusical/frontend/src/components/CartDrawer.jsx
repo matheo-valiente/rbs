@@ -207,7 +207,11 @@ export default function CartDrawer() {
                     <Link to="/cgv" target="_blank">
                       CGV
                     </Link>{' '}
-                    (précommande, expédiée après la clôture).
+                    (précommande
+                    {shop?.preorder.shippingEstimate
+                      ? ` — ${shop.preorder.shippingEstimate.toLowerCase()}`
+                      : ', expédiée après la clôture'}
+                    ).
                   </span>
                 </label>
 

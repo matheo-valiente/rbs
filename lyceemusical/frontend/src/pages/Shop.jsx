@@ -35,12 +35,14 @@ function StatusBar() {
     );
   }
   if (phase === 'open') {
+    // SHIPPING_ESTIMATE set (« Disponible en janvier ») → shown instead of the end countdown.
+    const estimate = shop.preorder.shippingEstimate;
     return (
       <div className={`${styles.status} ${styles.statusOpen}`}>
         <span>
-          <i className={styles.dot} /> PRÉCOMMANDES OUVERTES — FIN DANS
+          <i className={styles.dot} /> PRÉCOMMANDES OUVERTES — {estimate ? estimate.toUpperCase() : 'FIN DANS'}
         </span>
-        <Countdown target={shop.preorder.closesAt} offset={offset} />
+        {!estimate && <Countdown target={shop.preorder.closesAt} offset={offset} />}
       </div>
     );
   }
@@ -247,7 +249,14 @@ export default function Shop() {
 
       <header className={styles.header}>
         <h1 className={styles.title}>{EP_TITLE}</h1>
-        <p className={styles.intro}>Précommande{shop ? ` jusqu’au ${parisDate(shop.preorder.closesAt)}` : ''}.</p>
+        <p className={styles.intro}>
+          Précommande
+          {shop &&
+            (shop.preorder.shippingEstimate
+              ? ` — ${shop.preorder.shippingEstimate.toLowerCase()}`
+              : ` jusqu’au ${parisDate(shop.preorder.closesAt)}`)}
+          .
+        </p>
       </header>
 
       {error && !shop && <div className={styles.loading}>[ CONNEXION À LA BOUTIQUE… ]</div>}

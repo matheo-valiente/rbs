@@ -63,7 +63,10 @@ function PreorderLine() {
       <div className={styles.heroStatus}>
         <span className={styles.dot} />
         <span className={styles.heroStatusLabel}>
-          PRÉCOMMANDES OUVERTES — JUSQU’AU {parisDate(shop.preorder.closesAt).toUpperCase()}
+          PRÉCOMMANDES OUVERTES —{' '}
+          {shop.preorder.shippingEstimate
+            ? shop.preorder.shippingEstimate.toUpperCase()
+            : `JUSQU’AU ${parisDate(shop.preorder.closesAt).toUpperCase()}`}
         </span>
       </div>
     );
