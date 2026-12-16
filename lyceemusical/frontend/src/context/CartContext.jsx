@@ -30,7 +30,8 @@ export function CartProvider({ children }) {
 
   // Drop lines whose product no longer exists once the catalogue is known.
   const validLines = useMemo(
-    () => (shop ? lines.filter((l) => getProduct(l.productId)) : lines),
+    // Vinyl offers (sold on Diggers Factory) can never sit in our cart.
+    () => (shop ? lines.filter((l) => getProduct(l.productId) && !getProduct(l.productId).external) : lines),
     [lines, shop, getProduct]
   );
 

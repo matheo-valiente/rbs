@@ -51,6 +51,55 @@ function StatusBar() {
   );
 }
 
+// Vinyl offers: sold by Diggers Factory. The button opens their store in a new
+// tab (our site stays open) — no cart, no payment here. Their store asks for an
+// access code: shown on the card and copied to the clipboard on click.
+function ExternalBuy({ product }) {
+  const { phase, shop } = useShop();
+  const { url, code, seller } = product.external;
+  const [copied, setCopied] = useState(false);
+
+  const copyCode = () => {
+    if (!code) return;
+    navigator.clipboard?.writeText(code).then(
+      () => setCopied(true),
+      () => {}
+    );
+  };
+
+  if (phase !== 'open') {
+    let label = 'BIENTÔT DISPONIBLE';
+    if (phase === 'paused') label = shop.preorder.pausedMessage.toUpperCase();
+    else if (phase === 'closed') label = 'PRÉCOMMANDES TERMINÉES';
+    return (
+      <button type="button" className={styles.add} disabled>
+        {label}
+      </button>
+    );
+  }
+
+  return (
+    <>
+      {code && (
+        <p className={styles.accessCode}>
+          Code d’accès à saisir sur leur site : <strong>{code}</strong>
+          {copied && <span> — copié ✓</span>}
+        </p>
+      )}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.add}
+        onClick={copyCode}
+        aria-label={`Acheter ${product.name} sur ${seller} (nouvel onglet)`}
+      >
+        ACHETER ↗
+      </a>
+    </>
+  );
+}
+
 function ProductCard({ product, index }) {
   const { phase, shop } = useShop();
   const cart = useCart();
@@ -113,7 +162,17 @@ function ProductCard({ product, index }) {
 
         <p className={styles.tagline}>{product.tagline}</p>
 
-        {needsSize && (
+        <p className={styles.shippingNote}>
+          {product.external
+            ? `+ livraison, calculée sur le site de ${product.external.seller}`
+            : shop?.shipping.feeCents
+              ? `+ ${euros(shop.shipping.feeCents)} de livraison`
+              : 'Livraison offerte'}
+        </p>
+
+        {product.external && <p className={styles.seller}>VENDU PAR {product.external.seller.toUpperCase()}</p>}
+
+        {!product.external && needsSize && (
           <div className={styles.sizeBlock}>
             {hasSizeGuide && (
               <div className={styles.label}>
@@ -144,9 +203,13 @@ function ProductCard({ product, index }) {
 
         {error && <p className={styles.error}>{error}</p>}
 
-        <button type="button" className={styles.add} onClick={add} disabled={disabled}>
-          {label}
-        </button>
+        {product.external ? (
+          <ExternalBuy product={product} />
+        ) : (
+          <button type="button" className={styles.add} onClick={add} disabled={disabled}>
+            {label}
+          </button>
+        )}
       </div>
     </motion.article>
   );
@@ -201,6 +264,7 @@ export default function Shop() {
         </span>
         <span>
           <strong>Livraison</strong> {shop ? (shop.shipping.feeCents ? euros(shop.shipping.feeCents) : 'offerte') : '—'}
+          {products.some((p) => p.external) && ' · offres vinyle : livraison chez Diggers Factory'}
         </span>
         <span>
           <strong>Max</strong> {shop ? `${shop.limits.cd} CD · ${shop.limits.tshirt} t-shirts` : '—'} / personne

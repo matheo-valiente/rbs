@@ -225,6 +225,32 @@
   opacity: 0.5;
 }
 
+.shippingNote {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.75;
+  margin-top: -10px;
+}
+
+.seller {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--red);
+}
+
+.accessCode {
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border: 1px dashed #000;
+}
+
+.accessCode strong {
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
 .sizeBlock {
   display: flex;
   flex-direction: column;
@@ -285,6 +311,9 @@
 }
 
 .add {
+  display: block;
+  text-align: center;
+  text-decoration: none;
   font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.2em;

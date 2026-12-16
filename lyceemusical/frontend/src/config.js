@@ -30,7 +30,7 @@ export const MEDIA = {
 export const HOME = {
   bioTitle: 'LUVBFK',
   epTagline: '6 titres enregistrés par un groupe de 7 musiciens.',
-  offersTitle: 'Le CD, le t-shirt, ou les deux.'
+  offersTitle: 'Le vinyle, le CD, le t-shirt.'
 };
 
 export const BIO = [

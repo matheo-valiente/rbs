@@ -44,6 +44,11 @@ export default function CGV() {
             personne (les packs comptant pour 1 CD et 1 t-shirt). Le Vendeur se réserve le droit d’annuler et de
             rembourser toute commande ne respectant pas cette limite.
           </p>
+          <p>
+            Les offres comprenant un vinyle ne sont pas vendues sur ce site : elles sont vendues et expédiées par notre
+            fabricant de vinyles, Diggers Factory, sur son propre site (lyceemusical.diggers.store), selon ses propres
+            conditions générales de vente. Les présentes CGV ne s’appliquent pas à ces achats.
+          </p>
         </div>
 
         <div className={styles.section}>

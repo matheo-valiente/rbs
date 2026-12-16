@@ -1,4 +1,4 @@
-const { getProduct } = require('./catalog');
+const { getProduct, isSoldHere } = require('./catalog');
 const config = require('./config');
 
 class HttpError extends Error {
@@ -30,7 +30,8 @@ const normalizeCart = (rawItems) => {
   for (const raw of rawItems) {
     const product = getProduct(raw && raw.productId);
     const qty = Number(raw && raw.qty);
-    if (!product || !Number.isInteger(qty) || qty < 1 || qty > 10) {
+    // Vinyl offers are sold on Diggers Factory, never through our checkout.
+    if (!isSoldHere(product) || !Number.isInteger(qty) || qty < 1 || qty > 10) {
       throw new HttpError(400, 'Panier invalide.', 'invalid_cart');
     }
 
