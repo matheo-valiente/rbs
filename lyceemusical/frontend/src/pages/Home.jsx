@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useShop } from '../context/ShopContext.jsx';
-import Countdown from '../components/Countdown.jsx';
 import MediaImage from '../components/MediaImage.jsx';
-import ProductVisual from '../components/ProductVisual.jsx';
 import StreamingLinks from '../components/StreamingLinks.jsx';
 import {
   ARTIST,
@@ -19,10 +15,9 @@ import {
   EP_DURATION,
   HOME
 } from '../config.js';
-import { euros, parisDate } from '../lib/format.js';
 import styles from './Home.module.css';
 
-const MARQUEE = ['PRÉCOMMANDE', EP_TITLE, 'VINYLE', 'CD + TITRE BONUS', 'T-SHIRT BLANC OFFICIEL', 'PACK VINYLE + CD + T-SHIRT 50 €', ARTIST];
+const MARQUEE = [EP_TITLE, ARTIST, 'NOUVEL EP', '6 TITRES'];
 
 const reveal = {
   initial: { opacity: 0, y: 32 },
@@ -37,45 +32,6 @@ function heroVideoSrc() {
     return MEDIA.heroVideoMobile;
   }
   return MEDIA.heroVideo;
-}
-
-function PreorderLine() {
-  const { shop, phase, offset } = useShop();
-  if (!shop) return null;
-  if (phase === 'paused') {
-    return (
-      <div className={styles.heroStatus}>
-        <span className={styles.dot} />
-        <span className={styles.heroStatusLabel}>{shop.preorder.pausedMessage.toUpperCase()}</span>
-      </div>
-    );
-  }
-  if (phase === 'upcoming') {
-    return (
-      <div className={styles.heroStatus}>
-        <span className={styles.heroStatusLabel}>PRÉCOMMANDES DANS</span>
-        <Countdown target={shop.preorder.opensAt} offset={offset} />
-      </div>
-    );
-  }
-  if (phase === 'open') {
-    return (
-      <div className={styles.heroStatus}>
-        <span className={styles.dot} />
-        <span className={styles.heroStatusLabel}>
-          PRÉCOMMANDES OUVERTES —{' '}
-          {shop.preorder.shippingEstimate
-            ? shop.preorder.shippingEstimate.toUpperCase()
-            : `JUSQU’AU ${parisDate(shop.preorder.closesAt).toUpperCase()}`}
-        </span>
-      </div>
-    );
-  }
-  return (
-    <div className={styles.heroStatus}>
-      <span className={styles.heroStatusLabel}>PRÉCOMMANDES TERMINÉES — MERCI</span>
-    </div>
-  );
 }
 
 // Front cover, flips to the back (tracklist) on click / tap.
@@ -149,7 +105,6 @@ function HeroVideo({ src }) {
 }
 
 export default function Home() {
-  const { products, phase } = useShop();
   const [videoSrc] = useState(heroVideoSrc);
 
   return (
@@ -161,17 +116,13 @@ export default function Home() {
         <div className={styles.heroContent}>
           <span className={styles.kicker}>NOUVEL EP — {ARTIST}</span>
           <h1 className={styles.heroTitle}>{EP_TITLE}</h1>
-          <PreorderLine />
-          <div className={styles.heroCtas}>
-            <Link to="/boutique" className={styles.ctaPrimary}>
-              {phase === 'closed' ? 'VOIR LA BOUTIQUE' : 'PRÉCOMMANDER'} →
-            </Link>
-            {LINKS.ep && (
+          {LINKS.ep && (
+            <div className={styles.heroCtas}>
               <a href={LINKS.ep} target="_blank" rel="noopener noreferrer" className={styles.ctaSecondary}>
                 ÉCOUTER L’EP ↗
               </a>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         <div className={styles.videoHeroFoot}>
@@ -275,9 +226,7 @@ export default function Home() {
                       {t.credits && <span className={styles.trackCredits}>{t.credits}</span>}
                     </span>
                     {t.cdOnly && (
-                      <Link to="/boutique" className={styles.cdOnly}>
-                        EXCLU CD
-                      </Link>
+                      <span className={styles.cdOnly}>EXCLU CD</span>
                     )}
                   </li>
                 ))}
@@ -303,43 +252,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.offers}>
-        <div className={styles.offersHead}>
-          <div className={styles.sectionIndex}>
-            <span>03</span> PRÉCOMMANDE
-          </div>
-          <h2 className={styles.offersTitle}>{HOME.offersTitle}</h2>
-        </div>
-        <div className={styles.offersGrid}>
-          {products.map((p) => (
-            <Link
-              key={p.id}
-              to="/boutique"
-              className={`${styles.offer} ${p.featured ? styles.offerFeatured : ''} product-hover`}
-            >
-              {p.badge && <span className={styles.offerBadge}>{p.badge}</span>}
-              <ProductVisual product={p} />
-              <div className={styles.offerRow}>
-                <span className={styles.offerName}>{p.name}</span>
-                <span className={styles.offerPrice}>
-                  {p.compareAtPrice && (
-                    <span className={styles.offerWas}>
-                      <s>{euros(p.compareAtPrice)}</s>
-                      {p.teaser?.priceNote && <small>{p.teaser.priceNote}</small>}
-                    </span>
-                  )}{' '}
-                  {euros(p.price)}
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <div className={styles.offersCta}>
-          <Link to="/boutique" className={styles.ctaDark}>
-            ACCÉDER À LA BOUTIQUE →
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

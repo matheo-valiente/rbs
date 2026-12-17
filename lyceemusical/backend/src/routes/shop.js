@@ -35,7 +35,8 @@ router.get('/shop', (req, res) => {
     },
     limits: config.limits,
     shipping: config.shipping,
-    products: PRODUCTS,
+    // Boutique fermée : aucun article exposé tant que les achats sont en pause.
+    products: config.preorder.paused ? [] : PRODUCTS,
     testMode: config.stripe.testMode,
     business,
   });

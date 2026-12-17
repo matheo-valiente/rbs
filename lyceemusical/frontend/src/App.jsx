@@ -3,9 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
-import CartDrawer from './components/CartDrawer.jsx';
 import Home from './pages/Home.jsx';
-import Shop from './pages/Shop.jsx';
 import OrderSuccess from './pages/OrderSuccess.jsx';
 import Admin from './pages/Admin.jsx';
 import MentionsLegales from './pages/MentionsLegales.jsx';
@@ -43,7 +41,6 @@ export default function App() {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Home /></Page>} />
-          <Route path="/boutique" element={<Page><Shop /></Page>} />
           <Route path="/commande/confirmee" element={<Page><OrderSuccess /></Page>} />
           <Route path="/admin" element={<Page><Admin /></Page>} />
           <Route path="/mentions-legales" element={<Page><MentionsLegales /></Page>} />
@@ -53,7 +50,6 @@ export default function App() {
         </Routes>
       </AnimatePresence>
       <Footer />
-      <CartDrawer />
     </>
   );
 }

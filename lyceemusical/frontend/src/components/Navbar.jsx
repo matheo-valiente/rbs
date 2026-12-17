@@ -1,20 +1,17 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useCart } from '../context/CartContext.jsx';
 import { ARTIST, EP_TITLE, LINKS, CONTACT_EMAIL } from '../config.js';
 import { InstaIcon } from './Icons.jsx';
 import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
-  { to: '/', label: 'ACCUEIL' },
-  { to: '/boutique', label: 'BOUTIQUE' }
+  { to: '/', label: 'ACCUEIL' }
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const cart = useCart();
 
   useEffect(() => {
     setOpen(false);
@@ -62,9 +59,6 @@ export default function Navbar() {
               <InstaIcon />
             </a>
           )}
-          <button type="button" className={styles.bag} onClick={cart.open} aria-label="Ouvrir le panier">
-            PANIER <span>({cart.itemCount})</span>
-          </button>
           <button
             className={`${styles.burger} ${open ? styles.burgerOpen : ''}`}
             onClick={() => setOpen((v) => !v)}
